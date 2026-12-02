@@ -18,7 +18,7 @@ def tentative(objets, K, V, rng, scores=None, T=None):
 
     À chaque étape :
       1. si la valeur courante atteint la valeur V, on renvoie le témoin validé ;
-      2. sinon on liste les candidats admissibles ; s'il n'y en a plas, échec ;
+      2. sinon on liste les candidats admissibles ; s'il n'y en a plus, échec ;
       3. sinon on tire un seul (uniforme, glouton ou softmax) et on l'ajoute.
 
     Renvoie la liste des indices du témoin, ou None si aucun témoin.
