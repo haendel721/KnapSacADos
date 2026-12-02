@@ -1,0 +1,4 @@
+objet,densite,probabilite_attendue,tirages,effectif,frequence_observee
+A,1.75,0.534989,100000,53225,0.53225
+B,1.666667,0.232505,100000,23490,0.2349
+C,1.666667,0.232505,100000,23285,0.23285
