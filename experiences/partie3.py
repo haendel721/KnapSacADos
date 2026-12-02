@@ -11,7 +11,7 @@ from sacados.instance import charger
 
 from .commun import ecrire_csv, mesurer_politique, scores_normalises, total
 
-TEMPERATURES = [0.05, 0.15, 0.30, 0.70]
+TEMPERATURES = [0.05, 0.15, 0.30, 0.70, 2]
 
 
 def taux_theorique(objets, T):
