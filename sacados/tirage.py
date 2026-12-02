@@ -18,6 +18,8 @@ def qualites(objets, critere):
 
     critere = "valeur"  -> q_i = v_i
     critere = "densite" -> q_i = v_i / w_i
+    w pour weight
+    v pour value
     """
     if critere == "valeur":
         return [float(v) for (w, v) in objets]
@@ -27,8 +29,7 @@ def qualites(objets, critere):
 
 
 def normaliser(qualite):
-    """Normalisation min-max : ramène les scores dans [0, 1].
-
+    """Normalisation min-max : ramène les scores dans l'intervalle [0, 1].
     Faite une seule fois par instance, sur tous les objets.
     Si tous les scores sont égaux, ils valent tous 1.
     """
@@ -39,7 +40,7 @@ def normaliser(qualite):
 
 
 # ---------------------------------------------------------------------------
-# Probabilités softmax de choix
+# Fonction des Probabilités softmax de choix
 # ---------------------------------------------------------------------------
 
 def probabilites_softmax(scores_candidats, T):
@@ -69,14 +70,14 @@ def tirer_selon(probas, u):
 
 
 def choisir(candidats, rng, scores=None, T=None):
-    """Choisit un indice d'objet parmi `candidats` (liste non vide).
+    """Une fonction quihoisit un indice d'objet parmi `candidats` (liste non vide).
 
     - scores is None        : tirage UNIFORME parmi les candidats ;
     - T == 0                : GLOUTON, tirage uniforme parmi les candidats
                               de score maximal ;
     - T > 0                 : SOFTMAX à la température T.
 
-    `scores` est la liste des scores de TOUS les objets (indexée par
+    `scores` est la liste des scores des objets (indexée par
     l'indice de l'objet) ; seuls ceux des candidats sont utilisés.
     Un seul nombre u est tiré dans [0, 1[ par appel.
     """
