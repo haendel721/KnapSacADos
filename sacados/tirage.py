@@ -1,18 +1,17 @@
-"""Partie 2 : qualités des objets, normalisation et fonction choisir.
+"""Partie 2 : qualités des objets, normalisation et fonction de choix pour les objets à intégrer dans le sac.
 
-Règle commune : un seul tirage u = rng.random() par choix, pour que
-les résultats soient reproductibles avec une graine donnée.
+Règle commune pour tous les modules: un seul tirage u = rng.random() par choix,
+pour des résultats reproductibles avec une graine donnée.
 """
-
 import math
 
 # Tolérance pour comparer deux scores réels (ex. 5/3 calculé deux fois).
 EPSILON = 1e-12
 
+# ---------------------------------------------------------------------------
+# Fonction Qualités
+# ---------------------------------------------------------------------------
 
-# ---------------------------------------------------------------------------
-# Qualités
-# ---------------------------------------------------------------------------
 
 def qualites(objets, critere):
     """Renvoie la liste des qualités q_i des objets.
@@ -27,25 +26,24 @@ def qualites(objets, critere):
     raise ValueError(f"critère inconnu : {critere}")
 
 
-def normaliser(q):
+def normaliser(qualite):
     """Normalisation min-max : ramène les scores dans [0, 1].
 
     Faite une seule fois par instance, sur tous les objets.
     Si tous les scores sont égaux, ils valent tous 1.
     """
-    q_min, q_max = min(q), max(q)
-    if q_max - q_min < EPSILON:
-        return [1.0 for _ in q]
-    return [(x - q_min) / (q_max - q_min) for x in q]
+    qualite_min, qualite_max = min(qualite), max(qualite)
+    if qualite_max - qualite_min < EPSILON:
+        return [1.0 for _ in qualite]
+    return [(x - qualite_min) / (qualite_max - qualite_min) for x in qualite]
 
 
 # ---------------------------------------------------------------------------
-# Probabilités de choix
+# Probabilités softmax de choix
 # ---------------------------------------------------------------------------
 
 def probabilites_softmax(scores_candidats, T):
     """Softmax à la température T > 0 sur les scores des candidats.
-
     m   = max des scores
     a_i = exp((q_i - m) / T)      (soustraire m évite les débordements)
     P_i = a_i / somme des a_j
