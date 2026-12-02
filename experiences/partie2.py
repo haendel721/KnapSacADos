@@ -1,22 +1,21 @@
-"""Partie 2 : vérification du tirage pondéré et mesures sur qualite_6.
-    RAppelons que qualite_6 est un petit problème de sac à dos avec 6 objets, poids et valeurs
-    choisis pour que les objets 0, 1 et 2 soient les meilleurs selon
-    - la valeur brute (objets 0, 1, 2) ;
-    - la densité brute (objets 0, 1, 2) ;
-    - la densité normalisée (objets 0, 1, 2).
-    On peut donc vérifier que le tirage pondéré avec T = 0,10 tire
-    les objets 0, 1 et 2 avec des fréquences proches de celles calculées par la fonction probabilites_softmax() de sacados/tirage.py.
-    On peut aussi mesurer les performances de trois politiques sur qualite_6 :
-    - uniforme : tirage uniforme parmi les candidats ;
-    - glouton valeur : tirage uniforme parmi les candidats de score maximal selon la valeur brute ;
-    - glouton densité : tirage uniforme parmi les candidats de score maximal selon la densité brute.
-    Les scores sont normalisés pour que les résultats soient comparables à ceux de la partie 1.
-    Les mesures sont faites sur 3 graines différentes,
-    pour 300 tirages par graine, et les résultats sont regroupés dans un fichier CSV.
-    
-    A NOTER : Ce commentaire est volontairement long pour que le code soit lisible dans un éditeur de texte avec une largeur de 
-    80 caractères. 
-    Tsy asiana an'ity donc ilay version finale alefa any amin'i Mr Andry
+"""Partie 2 : vérification du tirage pondéré, puis mesures sur qualite_6.
+
+1. Vérification du tirage (questions 5 et 6), sur cours_3 :
+   densités brutes de A, B, C et T = 0,10. On tire NB_TIRAGES fois avec la
+   graine GRAINE_VERIF et on compare les fréquences observées aux probabilités
+   calculées par probabilites_softmax().
+   -> resultats/partie2_verification_tirage.csv
+
+2. Mesures sur qualite_6 (K = 10, V = 25 ; un objet (9, 19) et cinq (2, 5)),
+   scores normalisés min-max, graines 101, 202, 303, 300 tentatives par graine :
+   - uniforme ;
+   - glouton par valeur : prend d'abord (9, 19), puis plus rien ne tient
+     (9 + 2 > 10) : valeur 19 < 25, échec à chaque tentative ;
+   - glouton par densité : 5/2 = 2,5 > 19/9 ≈ 2,11, il prend les cinq (2, 5)
+     et atteint 25 : succès à chaque tentative.
+   -> resultats/partie2_qualite6.csv
+
+Lancer depuis la racine : python -m experiences.partie2
 """
 
 import random
@@ -40,9 +39,7 @@ def verifier_tirage():
     print("Question 5 — cours_3, densités brutes, T = 0,10 :")
     cumul = 0
     for nom, q, p in zip(cours["noms"], dens, attendues):
-
-        """Rappel : q for quality score and p for probability of selection expected"""
-
+        # q : densité brute de l'objet ; p : probabilité attendue de le tirer
         cumul += p
         print(f"  {nom} : q = {q:.4f}  P = {p:.4f}  cumul = {cumul:.4f}")
     print(f"  somme = {sum(attendues):.6f}")
@@ -59,12 +56,14 @@ def verifier_tirage():
         print(
             f"  {nom} : attendu {attendues[i]:.4f}  observé {f:.4f}  écart {f - attendues[i]:+.4f}")
         lignes.append({"objet": nom, "densite": round(dens[i], 6),
+                       "temperature": 0.10,
                        "probabilite_attendue": round(attendues[i], 6),
+                       "graine": GRAINE_VERIF,
                        "tirages": NB_TIRAGES, "effectif": compte[i],
                        "frequence_observee": round(f, 6)})
     ecrire_csv("partie2_verification_tirage.csv", lignes,
-               ["objet", "densite", "probabilite_attendue", "tirages",
-                "effectif", "frequence_observee"])
+               ["objet", "densite", "temperature", "probabilite_attendue",
+                "graine", "tirages", "effectif", "frequence_observee"])
 
 
 def mesurer_qualite6():

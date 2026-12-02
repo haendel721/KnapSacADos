@@ -17,3 +17,6 @@ partie3,compromis_10,softmax,densite,0.3,10,303,300,137,0.4567
 partie3,compromis_10,softmax,densite,0.7,10,101,300,31,0.1033
 partie3,compromis_10,softmax,densite,0.7,10,202,300,46,0.1533
 partie3,compromis_10,softmax,densite,0.7,10,303,300,44,0.1467
+partie3,compromis_10,softmax,densite,2,10,101,300,19,0.0633
+partie3,compromis_10,softmax,densite,2,10,202,300,11,0.0367
+partie3,compromis_10,softmax,densite,2,10,303,300,12,0.04
