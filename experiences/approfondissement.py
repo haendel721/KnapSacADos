@@ -1,9 +1,10 @@
 """Approfondissement : familles independante_n et correlee_n (n = 12, 24, 48),
 cibles à 70 %, 90 % et 100 % de l'optimum (arrondies à l'entier supérieur).
 
-Rappel kelu : pour chaque instance, 3 graines (101, 202, 303) et 100 tentatives par graine.
-remarque : les instances sont générées aléatoirement, 
-donc les résultats peuvent varier d'une exécution à l'autre (à tester en local donc) .
+Protocole : pour chaque instance, cible et réglage, 3 graines (101, 202, 303)
+et 300 tentatives par graine (voir commun.py), soit 900 tentatives au total.
+Les instances sont des fichiers fixes (instances/*.json) et les tirages sont
+pilotés par les graines : deux exécutions donnent exactement le même CSV.
 
 Lancer depuis la racine : python -m experiences.approfondissement
 """
