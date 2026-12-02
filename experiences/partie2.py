@@ -59,12 +59,14 @@ def verifier_tirage():
         print(
             f"  {nom} : attendu {attendues[i]:.4f}  observé {f:.4f}  écart {f - attendues[i]:+.4f}")
         lignes.append({"objet": nom, "densite": round(dens[i], 6),
+                       "temperature": 0.10,
                        "probabilite_attendue": round(attendues[i], 6),
+                       "graine": GRAINE_VERIF,
                        "tirages": NB_TIRAGES, "effectif": compte[i],
                        "frequence_observee": round(f, 6)})
     ecrire_csv("partie2_verification_tirage.csv", lignes,
-               ["objet", "densite", "probabilite_attendue", "tirages",
-                "effectif", "frequence_observee"])
+               ["objet", "densite", "temperature", "probabilite_attendue",
+                "graine", "tirages", "effectif", "frequence_observee"])
 
 
 def mesurer_qualite6():
