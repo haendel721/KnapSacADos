@@ -1,0 +1,7 @@
+instance,cible,graine,budget,reponse,tentatives_utilisees,temoin
+cours_3,10,101,300,OUI,1,"{B, C}"
+cours_3,10,202,300,OUI,1,"{B, C}"
+cours_3,10,303,300,OUI,2,"{B, C}"
+impossible_3,11,101,300,INCONNU,300,
+impossible_3,11,202,300,INCONNU,300,
+impossible_3,11,303,300,INCONNU,300,
