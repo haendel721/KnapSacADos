@@ -1,4 +1,4 @@
-**Groupe :** Ha (2 étudiants) · **Mention et niveau :** IGGLIA M1
+**Groupe :** Haendel-Sylla (2 étudiants) · **Mention et niveau :** IGGLIA M1
 
 | Membre (NOM, prénom) | Adresse Mail | Compte GitHub |
 |---|---|---|
@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Dépôt** | https://github.com/haendel721/KnapSac |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Public : Oui |
 | **Date du dernier commit** | 01 Décembre 2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
