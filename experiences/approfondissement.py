@@ -1,6 +1,10 @@
 """Approfondissement : familles independante_n et correlee_n (n = 12, 24, 48),
 cibles à 70 %, 90 % et 100 % de l'optimum (arrondies à l'entier supérieur).
 
+Rappel kelu : pour chaque instance, 3 graines (101, 202, 303) et 100 tentatives par graine.
+remarque : les instances sont générées aléatoirement, 
+donc les résultats peuvent varier d'une exécution à l'autre (à tester en local donc) .
+
 Lancer depuis la racine : python -m experiences.approfondissement
 """
 
@@ -13,7 +17,8 @@ from .commun import ecrire_csv, mesurer_politique, total
 FAMILLES = ["independante", "correlee"]
 TAILLES = [12, 24, 48]
 FRACTIONS = [0.70, 0.90, 1.00]
-REGLAGES = [("uniforme", None, None), ("glouton", "densite", 0), ("softmax", "densite", 0.15)]
+REGLAGES = [("uniforme", None, None), ("glouton", "densite", 0),
+            ("softmax", "densite", 0.15)]
 
 
 def main():
@@ -36,9 +41,12 @@ def main():
     for fam in FAMILLES:
         for n in TAILLES:
             for frac in FRACTIONS:
-                g = [l for l in lignes if l["instance"] == f"{fam}_{n}" and l["fraction_optimum"] == frac]
-                t = [total([l for l in g if l["politique"] == p])[2] for p, _, _ in REGLAGES]
-                print(f"  {fam}_{n:<4} {frac:5.0%} {g[0]['cible']:6} {t[0]:9.1%} {t[1]:8.1%} {t[2]:7.1%}")
+                g = [l for l in lignes if l["instance"] ==
+                     f"{fam}_{n}" and l["fraction_optimum"] == frac]
+                t = [total([l for l in g if l["politique"] == p])[2]
+                     for p, _, _ in REGLAGES]
+                print(
+                    f"  {fam}_{n:<4} {frac:5.0%} {g[0]['cible']:6} {t[0]:9.1%} {t[1]:8.1%} {t[2]:7.1%}")
 
 
 if __name__ == "__main__":

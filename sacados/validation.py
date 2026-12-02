@@ -32,10 +32,10 @@ def valider(objets, K, V, indices):
 
     # 3. Contrainte de capacité.
     if poids > K:
-        return False, f"capacité dépassée : poids {poids} > K = {K} ; valeur {valeur} < V = {V}"
+        return False, f"capacité dépassée : poids {poids} > K = {K}"
 
     # 4. Contrainte de valeur.
     if valeur < V:
-        return False, f"cible non atteinte : poids {poids} <= K = {K} ; valeur {valeur} < V = {V} "
+        return False, f"cible non atteinte : poids {poids} <= K = {K} ; valeur {valeur} < V = {V}"
 
     return True, f"témoin : poids {poids} <= {K} et valeur {valeur} >= {V}"
